@@ -1,143 +1,329 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Notion-Style Animations */
-@keyframes notionFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
+:root {
+  --accent: 77 141 255;
+  --canvas: #05060d;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    -webkit-text-size-adjust: 100%;
   }
-  100% {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    /* Shown until the WebGL stage has loaded, and kept if WebGL is unavailable. */
+    background-image:
+      radial-gradient(60vw 60vh at 72% 42%, rgb(var(--accent) / 0.2), transparent 70%),
+      radial-gradient(80vw 70vh at 20% 110%, rgba(143, 107, 255, 0.14), transparent 70%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.45);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  }
+  .display {
+    font-weight: 300;
+    letter-spacing: -0.038em;
+    line-height: 1.03;
+    font-size: clamp(2.5rem, 5.4vw, 5.6rem);
+    text-wrap: balance;
+  }
+  .display-sm {
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    font-size: clamp(1.9rem, 3.4vw, 3.4rem);
+    text-wrap: balance;
+  }
+  .kicker {
+    @apply font-mono text-soft;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .kicker::before {
+    content: '';
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.7rem;
+    border-radius: 999px;
+    background: rgb(var(--accent));
+    box-shadow: 0 0 14px rgb(var(--accent));
+    vertical-align: 0.05em;
+  }
+  .lede {
+    @apply text-soft;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    line-height: 1.6;
+    max-width: 34rem;
+    text-wrap: pretty;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[0.95rem] font-medium transition-[transform,background-color,border-color,box-shadow] duration-300;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    @apply bg-ink text-canvas;
+    box-shadow: 0 0 0 0 rgb(var(--accent) / 0);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 44px 2px rgb(var(--accent) / 0.55);
+  }
+  .btn-ghost {
+    @apply border border-line text-ink;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .btn-ghost:hover {
+    border-color: rgb(var(--accent) / 0.8);
+    background: rgb(var(--accent) / 0.1);
+  }
+  .glass {
+    background: rgba(9, 11, 24, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  /* Word spans animated by GSAP */
+  .w {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+  }
+
+  /* --- Scroll scenes --------------------------------------------------------------- */
+  .scene {
+    position: relative;
+  }
+  .scene-pin {
+    position: relative;
+    padding-block: 6rem;
+  }
+  .stack > * + * {
+    margin-top: 3rem;
+  }
+  /* The pinned, one-idea-per-viewport layout only applies when motion is allowed.
+     Without it every step is simply stacked and readable top to bottom. */
+  html.motion .scene {
+    height: var(--scene-h, 300vh);
+  }
+  html.motion .scene-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding-block: 0;
+    overflow: hidden;
+  }
+  html.motion .stack {
+    display: grid;
+  }
+  html.motion .stack > * {
+    grid-area: 1 / 1;
+    margin-top: 0;
+  }
+  /* Keeps type readable over the 3D layer */
+  .scrim-left::before,
+  .scrim-center::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(5, 6, 13, 0.82) 0%, rgba(5, 6, 13, 0.5) 46%, transparent 72%);
+  }
+  @media (min-width: 1024px) {
+    .scrim-left::before {
+      background: linear-gradient(90deg, rgba(5, 6, 13, 0.8) 0%, rgba(5, 6, 13, 0.42) 38%, transparent 62%);
+    }
+  }
+  .scrim-center::before {
+    background: radial-gradient(60% 55% at 50% 50%, rgba(5, 6, 13, 0.78), transparent 100%);
+  }
+
+  .numeral {
+    font-weight: 200;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    font-size: clamp(4.25rem, 13vw, 13.5rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+    transition:
+      color 0.5s,
+      text-shadow 0.5s,
+      -webkit-text-stroke-color 0.5s;
+  }
+  html:not(.motion) .numeral,
+  .numeral.is-active {
+    color: #fff;
+    -webkit-text-stroke-color: transparent;
+    text-shadow:
+      0 0 28px rgb(var(--accent) / 0.9),
+      0 0 90px rgb(var(--accent) / 0.55);
+  }
+
+  .cap-mark {
+    @apply text-soft;
+    opacity: 0.55;
+    transition:
+      opacity 0.4s,
+      color 0.4s;
+  }
+  .cap-mark::before {
+    content: '';
+    display: inline-block;
+    height: 1px;
+    width: 1.25rem;
+    margin-right: 0.75rem;
+    vertical-align: middle;
+    background: currentColor;
+    transition: width 0.4s;
+  }
+  .cap-mark.is-active {
     opacity: 1;
-    transform: translateY(0);
+    color: #fff;
+  }
+  .cap-mark.is-active::before {
+    width: 2.75rem;
+    background: rgb(var(--accent));
+    box-shadow: 0 0 12px rgb(var(--accent));
+  }
+
+  /* Demo */
+  .doc-hit {
+    border-radius: 4px;
+    padding: 0.05em 0.2em;
+    margin: 0 -0.2em;
+    transition:
+      background-color 0.45s,
+      box-shadow 0.45s,
+      color 0.45s;
+  }
+  .doc-hit.is-on {
+    color: #fff;
+    background: rgb(var(--hit) / 0.26);
+    box-shadow: inset 0 -2px 0 rgb(var(--hit));
+  }
+  .scanline {
+    position: absolute;
+    inset-inline: 0;
+    height: 30%;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgb(var(--accent) / 0.22) 85%, rgb(var(--accent) / 0.9) 100%);
+    animation: scan 1.5s linear infinite;
+  }
+  @keyframes scan {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(340%);
+    }
+  }
+  .field-row {
+    animation: field-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes field-in {
+    from {
+      opacity: 0;
+      transform: translateX(-14px);
+      filter: blur(6px);
+    }
+  }
+
+  .stage-canvas {
+    animation: stage-in 1.4s ease both;
+  }
+  @keyframes stage-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Film grain over everything */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[70] -translate-y-24 rounded-full bg-ink px-5 py-3 text-sm font-medium text-canvas transition-transform;
+  }
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+
+  .nav-bar {
+    transition:
+      background-color 0.4s,
+      border-color 0.4s,
+      backdrop-filter 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  html.scrolled .nav-bar {
+    background: rgba(5, 6, 13, 0.6);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details .plus {
+    transition: transform 0.3s;
+  }
+  details[open] .plus {
+    transform: rotate(45deg);
   }
 }
 
-@keyframes notionSlideIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-12px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-@keyframes notionScaleIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes notionFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes notionParallax {
-  0% {
-    transform: translateY(0px);
-  }
-  100% {
-    transform: translateY(20px);
-  }
-}
-
-@keyframes notionGradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes notionPulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
-
-/* Notion Styles */
-.notion-fade-in {
-  animation: notionFadeIn 0.6s ease-out;
-}
-
-.notion-slide-in {
-  animation: notionSlideIn 0.6s ease-out;
-}
-
-.notion-scale-in {
-  animation: notionScaleIn 0.5s ease-out;
-}
-
-.notion-float {
-  animation: notionFloat 4s ease-in-out infinite;
-}
-
-.notion-parallax {
-  will-change: transform;
-}
-
-.notion-gradient-text {
-  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 50%, #2563eb 100%);
-  background-size: 200% 200%;
-  animation: notionGradient 6s ease infinite;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.notion-pulse {
-  animation: notionPulse 2s ease-in-out infinite;
-}
-
-/* Smooth Scroll */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-/* Base Styles */
-body {
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #f0f4f8 100%);
-}
-
-/* Custom Classes */
-.glass-morphism {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.smooth-transition {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Notion Card Styles */
-.notion-card {
-  @apply bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg smooth-transition border border-transparent hover:border-[#2563EB]/20;
-}
-
-.notion-card-large {
-  @apply bg-white rounded-3xl p-8 shadow-md hover:shadow-2xl smooth-transition border border-transparent hover:border-[#2563EB]/20;
+html:not(.motion) .motion-only {
+  display: none;
 }
