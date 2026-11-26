@@ -25,17 +25,17 @@ export default function Nav() {
       <div className="shell flex h-16 items-center justify-between gap-4">
         <a href="#top" onClick={go('top')} aria-label={t.nav.home} className="flex items-baseline gap-3">
           <span className="text-lg font-semibold tracking-tight">DocAI</span>
-          <span className="hidden font-mono text-[0.64rem] uppercase tracking-[0.14em] text-soft sm:inline">
+          <span className="hidden whitespace-nowrap font-mono text-[0.64rem] uppercase tracking-[0.14em] text-soft sm:inline lg:hidden xl:inline">
             {t.nav.by}
           </span>
         </a>
-        <nav aria-label="DocAI" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="DocAI" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {links.map(([id, label]) => (
             <a
               key={id}
               href={`#${id}`}
               onClick={go(id)}
-              className="text-sm text-soft transition-colors duration-300 hover:text-ink"
+              className="whitespace-nowrap text-sm text-soft transition-colors duration-300 hover:text-ink"
             >
               {label}
             </a>
