@@ -9,7 +9,7 @@ export default function Nav() {
   const other = lang === 'tr' ? 'en' : 'tr';
   const links: [string, string][] = [
     ['process', t.nav.process],
-    ['capabilities', t.nav.capabilities],
+    ['teams', t.nav.teams],
     ['demo', t.nav.demo],
     ['agency', t.nav.agency],
     ['contact', t.nav.contact],
@@ -21,10 +21,12 @@ export default function Nav() {
 
   return (
     <header className="nav-bar fixed inset-x-0 top-0 z-50">
-      <div id="progress" className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent" />
+      <div id="progress" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent" />
       <div className="shell flex h-16 items-center justify-between gap-4">
         <a href="#top" onClick={go('top')} aria-label={t.nav.home} className="flex items-baseline gap-3">
-          <span className="text-lg font-semibold tracking-tight">DocAI</span>
+          <span className="text-xl font-bold tracking-tight">
+            Doc<span className="text-accent">AI</span>
+          </span>
           <span className="hidden whitespace-nowrap font-mono text-[0.64rem] uppercase tracking-[0.14em] text-soft sm:inline lg:hidden xl:inline">
             {t.nav.by}
           </span>
@@ -35,7 +37,7 @@ export default function Nav() {
               key={id}
               href={`#${id}`}
               onClick={go(id)}
-              className="whitespace-nowrap text-sm text-soft transition-colors duration-300 hover:text-ink"
+              className="whitespace-nowrap text-sm font-medium text-soft transition-colors duration-300 hover:text-ink"
             >
               {label}
             </a>
@@ -50,7 +52,7 @@ export default function Nav() {
               e.preventDefault();
               setLang(other);
             }}
-            className="rounded-full border border-line px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-soft transition-colors duration-300 hover:border-accent hover:text-ink"
+            className="rounded-full bg-white px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-widest text-ink shadow-[0_0_0_1px_rgb(15_35_71/0.1)] transition-shadow duration-300 hover:shadow-[0_0_0_1.5px_rgb(var(--accent))]"
           >
             {other}
           </a>

@@ -6,7 +6,7 @@ import Arrow from './Arrow';
 
 // One colour per extracted field, shared by the highlight in the document and the row
 // in the record so the eye can follow where each value came from.
-const HITS = ['77 141 255', '143 107 255', '63 227 194', '255 197 107', '255 111 181'];
+const HITS = ['47 107 255', '109 77 255', '12 156 121', '240 106 18', '226 61 120'];
 
 type Part = string | { f: number; text: string };
 
@@ -80,15 +80,15 @@ export default function Demo() {
   const status = running ? d.status.running : done ? d.status.done : d.status.idle;
 
   return (
-    <section ref={root} id="demo" data-poses="10" className="relative py-28 lg:py-40">
+    <section ref={root} id="demo" data-poses="7" className="relative py-28 lg:py-40">
       <div className="shell">
         <div className="max-w-2xl" data-enter>
           <p className="kicker">{d.kicker}</p>
-          <h2 className="display mt-5">{d.title}</h2>
+          <h2 className="display mt-6">{d.title}</h2>
           <p className="lede mt-6">{d.sub}</p>
         </div>
 
-        <div className="glass mt-12 rounded-[1.75rem] p-4 sm:p-6 lg:p-8" data-enter>
+        <div className="card mt-12 rounded-[1.75rem] p-4 sm:p-6 lg:p-8" data-enter>
           <div role="tablist" aria-label={d.tabsLabel} className="flex flex-wrap gap-2">
             {d.docs.map((item, i) => (
               <button
@@ -100,8 +100,8 @@ export default function Demo() {
                   setDoc(i);
                   run();
                 }}
-                className={`rounded-full border px-4 py-2 text-sm transition-colors duration-300 ${
-                  i === doc ? 'border-accent bg-accent/15 text-ink' : 'border-line text-soft hover:text-ink'
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+                  i === doc ? 'bg-accent text-white' : 'bg-ink/5 text-soft hover:text-ink'
                 }`}
               >
                 {item.tab}
@@ -110,10 +110,10 @@ export default function Demo() {
           </div>
 
           <div className="mt-6 grid gap-5 lg:grid-cols-[1.15fr_auto_1fr] lg:items-stretch">
-            <div className="relative overflow-hidden rounded-2xl border border-line bg-black/40 p-5 sm:p-7">
+            <div className="panel relative overflow-hidden rounded-2xl p-5 sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-soft">{d.docLabel}</span>
-                <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[0.68rem] text-soft">
+                <span className="rounded-full bg-white px-2.5 py-1 font-mono text-[0.68rem] text-soft shadow-[0_0_0_1px_rgb(15_35_71/0.1)]">
                   {current.kind}
                 </span>
               </div>
@@ -150,12 +150,12 @@ export default function Demo() {
               </button>
             </div>
 
-            <div className="min-h-[24rem] rounded-2xl border border-line bg-black/40 p-5 sm:p-7" aria-live="polite">
+            <div className="min-h-[24rem] rounded-2xl border border-line bg-white p-5 shadow-[0_24px_50px_-30px_rgb(15_35_71/0.45)] sm:p-7" aria-live="polite">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-soft">{d.recordTitle}</span>
+                <span className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-ink">{current.record}</span>
                 <span
                   className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[0.68rem] transition-colors duration-500 ${
-                    done ? 'border-accent text-ink' : 'border-line text-soft'
+                    done ? 'border-transparent bg-accent/10 text-accent' : 'border-line text-soft'
                   }`}
                 >
                   <span className={`h-1.5 w-1.5 rounded-full ${done || running ? 'bg-accent' : 'bg-soft'}`} />
@@ -181,7 +181,7 @@ export default function Demo() {
                         <dt className="w-24 shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-soft sm:w-28">
                           {field.label}
                         </dt>
-                        <dd className={`min-w-0 text-[0.95rem] ${last ? 'font-medium text-accent' : 'text-ink'}`}>
+                        <dd className={`min-w-0 text-[0.95rem] font-medium ${last ? 'text-accent' : 'text-ink'}`}>
                           {field.value}
                         </dd>
                       </div>

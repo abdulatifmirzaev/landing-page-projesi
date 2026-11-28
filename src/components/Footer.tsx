@@ -29,10 +29,10 @@ export default function Footer() {
   };
 
   return (
-    <footer ref={root} data-poses="13" className="relative overflow-hidden pt-20">
+    <footer ref={root} data-poses="10" className="relative overflow-hidden pt-20">
       <div className="shell flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-lg">{f.tagline}</p>
+          <p className="text-lg font-semibold">{f.tagline}</p>
           <a
             href={CONTACT.agencyUrl[lang]}
             target="_blank"
@@ -61,8 +61,8 @@ export default function Footer() {
       <svg data-word aria-hidden="true" viewBox="0 0 1000 232" className="mt-10 block w-full select-none">
         <defs>
           <linearGradient id="wordmark" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0.1" stopColor="#ffffff" />
-            <stop offset="1" style={{ stopColor: 'rgb(var(--accent))', stopOpacity: 0.12 } as CSSProperties} />
+            <stop offset="0" style={{ stopColor: 'rgb(var(--accent))' } as CSSProperties} />
+            <stop offset="1" style={{ stopColor: 'rgb(var(--accent))', stopOpacity: 0.1 } as CSSProperties} />
           </linearGradient>
         </defs>
         <text
@@ -72,7 +72,7 @@ export default function Footer() {
           textLength="976"
           lengthAdjust="spacingAndGlyphs"
           fontSize="290"
-          fontWeight="600"
+          fontWeight="700"
           fill="url(#wordmark)"
         >
           DOCAI

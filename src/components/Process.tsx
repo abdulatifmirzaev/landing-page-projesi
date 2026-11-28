@@ -21,12 +21,12 @@ export default function Process() {
         <div className="shell relative flex h-full flex-col justify-start pt-24 lg:justify-center lg:pb-[20vh] lg:pt-0">
           <div data-enter>
             <p className="kicker">{t.process.kicker}</p>
-            <h2 className="display-sm mt-4">{t.process.heading}</h2>
+            <h2 className="display-sm mt-5 max-w-[22ch]">{t.process.heading}</h2>
           </div>
           <ol className="stack mt-8 max-w-xl lg:mt-12">
             {steps.map((step, k) => (
               <li key={step.title} data-step={k}>
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent">
                   {t.process.step} {k + 1} / {steps.length}
                 </p>
                 <h3 className="display mt-3">{step.title}</h3>

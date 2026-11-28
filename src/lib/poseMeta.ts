@@ -1,6 +1,8 @@
-// Accent colour (0..1 RGB) for each 3D pose. Shared by the WebGL stage and the DOM
-// (as the --accent CSS variable) so type, rims and light rays change colour together.
-export const POSE_COUNT = 14;
+// Accent colour (0..1 RGB) for each 3D pose, published to the DOM as the --accent CSS
+// variable so buttons, labels and numerals change colour with the scene.
+//   0 hero · 1 problem · 2 goods in · 3 reading · 4 stock · 5 accounting
+//   6 teams · 7 demo · 8 agency · 9 contact · 10 footer
+export const POSE_COUNT = 11;
 
 const hex = (h: string): [number, number, number] => [
   parseInt(h.slice(1, 3), 16) / 255,
@@ -8,28 +10,24 @@ const hex = (h: string): [number, number, number] => [
   parseInt(h.slice(5, 7), 16) / 255,
 ];
 
-const BLUE = hex('#4d8dff');
-const VIOLET = hex('#8f6bff');
-const ROSE = hex('#ff5d7a');
-const TEAL = hex('#3fe3c2');
-const AMBER = hex('#ffc56b');
-const PINK = hex('#ff6fb5');
+// All of these keep enough contrast for small text on the light canvas.
+const BLUE = hex('#2f6bff');
+const ORANGE = hex('#f06a12');
+const VIOLET = hex('#6d4dff');
+const GREEN = hex('#0c9c79');
 
 export const ACCENTS: [number, number, number][] = [
   BLUE, // 0 hero
-  ROSE, // 1 problem
-  BLUE, // 2 collect
-  VIOLET, // 3 read
-  AMBER, // 4 extract
-  TEAL, // 5 crm
-  VIOLET, // 6 classify
-  BLUE, // 7 fields
-  AMBER, // 8 cross-check
-  PINK, // 9 questions
-  BLUE, // 10 demo
-  BLUE, // 11 agency
-  VIOLET, // 12 contact
-  BLUE, // 13 footer
+  ORANGE, // 1 problem
+  BLUE, // 2 goods in
+  VIOLET, // 3 reading
+  ORANGE, // 4 stock
+  GREEN, // 5 accounting
+  BLUE, // 6 teams
+  BLUE, // 7 demo
+  BLUE, // 8 agency
+  BLUE, // 9 contact
+  BLUE, // 10 footer
 ];
 
 export function accentAt(pose: number, out: number[]) {

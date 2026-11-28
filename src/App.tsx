@@ -6,7 +6,7 @@ import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Problem from './components/Problem';
 import Process from './components/Process';
-import Capabilities from './components/Capabilities';
+import Teams from './components/Teams';
 import Demo from './components/Demo';
 import Agency from './components/Agency';
 import Contact from './components/Contact';
@@ -40,10 +40,10 @@ function Page() {
       <a href="#main" className="skip-link">
         {t.nav.skip}
       </a>
+      <div className="grid-bg" aria-hidden="true" />
       <Suspense fallback={null}>
         <StageCanvas />
       </Suspense>
-      <div className="grain" aria-hidden="true" />
       <Nav />
       {/* Keyed by language so every scroll timeline is rebuilt against the new text. */}
       <div key={lang} className="relative z-10">
@@ -51,7 +51,7 @@ function Page() {
           <Hero />
           <Problem />
           <Process />
-          <Capabilities />
+          <Teams />
           <Demo />
           <Agency />
           <Contact />

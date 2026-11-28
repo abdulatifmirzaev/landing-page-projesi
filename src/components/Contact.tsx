@@ -4,8 +4,8 @@ import { useI18n } from '../i18n/context';
 import { useEnter } from '../lib/useSteps';
 import Arrow from './Arrow';
 
-const CARD = 'glass group flex min-h-[13rem] flex-col justify-between rounded-3xl p-6 transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1 hover:border-accent/70';
-const LABEL = 'font-mono text-[0.68rem] uppercase tracking-[0.16em] text-soft';
+const CARD = 'card group flex min-h-[13rem] flex-col justify-between rounded-3xl p-6 transition-[border-color,box-shadow,transform] duration-500 hover:-translate-y-1.5 hover:border-accent/60';
+const LABEL = 'font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-soft';
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
@@ -25,7 +25,7 @@ export default function Contact() {
   };
 
   return (
-    <section ref={root} id="contact" data-poses="12" className="relative py-28 lg:py-44">
+    <section ref={root} id="contact" data-poses="9" className="relative py-28 lg:py-44">
       <div className="shell">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <p className="kicker" data-enter>
@@ -48,12 +48,12 @@ export default function Contact() {
             href={CONTACT.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${CARD} !border-accent/60 shadow-[0_0_60px_-12px_rgb(var(--accent)/0.6)]`}
+            className={`${CARD} !border-transparent !bg-accent text-white !shadow-[0_30px_60px_-24px_rgb(var(--accent)/0.85)]`}
           >
-            <span className={LABEL}>{c.whatsapp.label}</span>
+            <span className={`${LABEL} !text-white/80`}>{c.whatsapp.label}</span>
             <span>
-              <span className="block break-all text-xl font-medium sm:text-2xl">@{CONTACT.whatsappUser}</span>
-              <span className="mt-3 inline-flex items-center gap-2 text-sm text-accent">
+              <span className="block break-all text-xl font-semibold sm:text-2xl">@{CONTACT.whatsappUser}</span>
+              <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-white">
                 {c.whatsapp.action}
                 <Arrow up />
               </span>
@@ -63,7 +63,7 @@ export default function Contact() {
           <div className={CARD}>
             <span className={LABEL}>{c.email.label}</span>
             <span>
-              <a href={`mailto:${CONTACT.email}`} className="block break-all text-xl font-medium hover:text-accent sm:text-2xl">
+              <a href={`mailto:${CONTACT.email}`} className="block break-all text-xl font-semibold hover:text-accent sm:text-2xl">
                 {CONTACT.email}
               </a>
               <span className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -81,7 +81,7 @@ export default function Contact() {
           <a href={CONTACT.upworkUrl} target="_blank" rel="noopener noreferrer" className={CARD}>
             <span className={LABEL}>{c.upwork.label}</span>
             <span>
-              <span className="block text-xl font-medium sm:text-2xl">{c.upwork.value}</span>
+              <span className="block text-xl font-semibold sm:text-2xl">{c.upwork.value}</span>
               <span className="mt-3 inline-flex items-center gap-2 text-sm text-accent">
                 {c.upwork.action}
                 <Arrow up />
@@ -95,7 +95,7 @@ export default function Contact() {
           <div className="mt-8 border-t border-line">
             {t.faq.items.map((item) => (
               <details key={item.q} className="group/faq border-b border-line">
-                <summary className="flex items-center justify-between gap-6 py-5 text-[1.08rem]">
+                <summary className="flex items-center justify-between gap-6 py-5 text-[1.08rem] font-medium">
                   {item.q}
                   <span aria-hidden="true" className="plus text-2xl font-light text-accent">
                     +

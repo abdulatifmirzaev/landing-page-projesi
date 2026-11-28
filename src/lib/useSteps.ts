@@ -36,6 +36,8 @@ export function useSteps(root: RefObject<HTMLElement | null>, count: number) {
           end: 'bottom bottom',
           scrub: 0.4,
           onUpdate: (self) => setActive(self.progress),
+          // A page opened part-way down never gets an update, so sync on refresh too.
+          onRefresh: (self) => setActive(self.progress),
         },
       });
       const d = 0.045;
@@ -53,7 +55,7 @@ export function useSteps(root: RefObject<HTMLElement | null>, count: number) {
         );
       }
       tl.set({}, {}, 1); // pad the timeline so scroll progress maps 1:1 onto it
-      setActive(0);
+      setActive(tl.scrollTrigger?.progress ?? 0);
     },
     { scope: root, dependencies: [count] },
   );

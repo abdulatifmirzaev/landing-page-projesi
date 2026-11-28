@@ -6,6 +6,9 @@ import { gsap, motionEnabled, scrollToId } from '../lib/scroll';
 import Arrow from './Arrow';
 import Words from './Words';
 
+// blue, orange, green: one per status toast
+const TOAST_COLORS = ['47 107 255', '240 106 18', '12 156 121'];
+
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const { t } = useI18n();
@@ -15,18 +18,19 @@ export default function Hero() {
       if (!motionEnabled()) return;
       gsap.from('.w', {
         autoAlpha: 0,
-        yPercent: 60,
-        filter: 'blur(14px)',
-        duration: 1.1,
-        ease: 'power3.out',
+        yPercent: 70,
+        rotate: 4,
+        filter: 'blur(10px)',
+        duration: 1,
+        ease: 'back.out(1.5)',
         stagger: 0.07,
-        delay: 0.15,
+        delay: 0.1,
       });
-      gsap.from('[data-rise]', { autoAlpha: 0, y: 24, duration: 1, ease: 'power2.out', stagger: 0.1, delay: 0.7 });
+      gsap.from('[data-rise]', { autoAlpha: 0, y: 24, duration: 0.9, ease: 'power2.out', stagger: 0.1, delay: 0.55 });
       gsap.to('[data-out]', {
         autoAlpha: 0,
         y: -90,
-        filter: 'blur(12px)',
+        filter: 'blur(10px)',
         ease: 'none',
         scrollTrigger: {
           trigger: root.current,
@@ -49,20 +53,20 @@ export default function Hero() {
     >
       <div className="scene-pin scrim-left">
         <div data-out className="shell relative flex h-full flex-col justify-start pt-28 lg:justify-center lg:pt-0">
-          <p className="kicker" data-rise>
-            {t.hero.kicker}
-          </p>
-          <h1 className="display mt-6 lg:max-w-[58vw]">
-            {t.hero.title.map((line) => (
-              <span key={line} className="block">
+          <div data-rise>
+            <p className="kicker">{t.hero.kicker}</p>
+          </div>
+          <h1 className="display mt-6 lg:max-w-[52vw]">
+            {t.hero.title.map((line, i) => (
+              <span key={line} className={`block ${i === 1 ? 'text-accent' : ''}`}>
                 <Words text={line} />
               </span>
             ))}
           </h1>
-          <p className="lede mt-7" data-rise>
+          <p className="lede mt-6" data-rise>
             {t.hero.sub}
           </p>
-          <div className="mt-9 flex flex-wrap gap-3" data-rise>
+          <div className="mt-8 flex flex-wrap gap-3" data-rise>
             <a href={CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary group">
               {t.hero.primary}
               <Arrow up />
@@ -80,9 +84,24 @@ export default function Hero() {
             </a>
           </div>
         </div>
+
+        {/* What the line is doing right now, as it would show up for the team. */}
+        <div
+          aria-hidden="true"
+          data-out
+          className="motion-only pointer-events-none absolute bottom-[9vh] right-[4vw] hidden flex-col items-end gap-3 lg:flex"
+        >
+          {t.hero.toasts.map((label, i) => (
+            <div key={label} className="toast" style={{ '--i': i, '--c': TOAST_COLORS[i] } as CSSProperties}>
+              <i>✓</i>
+              {label}
+            </div>
+          ))}
+        </div>
+
         <div className="motion-only pointer-events-none absolute inset-x-0 bottom-7 hidden lg:block" data-out>
-          <div className="shell flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-soft">
-            <span className="inline-block h-8 w-px bg-gradient-to-b from-transparent to-accent" />
+          <div className="shell flex items-center gap-3 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-soft">
+            <span className="inline-block h-8 w-0.5 rounded bg-gradient-to-b from-transparent to-accent" />
             {t.hero.scroll}
           </div>
         </div>

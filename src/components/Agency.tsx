@@ -31,7 +31,7 @@ export default function Agency() {
     <section
       ref={root}
       id="agency"
-      data-poses="11,11"
+      data-poses="8,8"
       className="scene"
       style={{ '--scene-h': '220vh' } as CSSProperties}
     >
@@ -51,7 +51,7 @@ export default function Agency() {
             {a.text}
           </p>
           <div className="mt-6 max-w-xl sm:mt-8">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-soft" data-row>
+            <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-soft" data-row>
               {a.servicesLabel}
             </p>
             <ul className="mt-3 border-t border-line">
@@ -59,10 +59,10 @@ export default function Agency() {
                 <li
                   key={service}
                   data-row
-                  className="flex items-center justify-between gap-4 border-b border-line py-3 text-[0.98rem] sm:py-3.5 sm:text-[1.02rem]"
+                  className="flex items-center justify-between gap-4 border-b border-line py-3 text-[0.98rem] font-medium sm:py-3.5 sm:text-[1.02rem]"
                 >
                   <span>{service}</span>
-                  <span aria-hidden="true" className="font-mono text-xs text-soft">
+                  <span aria-hidden="true" className="font-mono text-xs text-accent">
                     0{k + 1}
                   </span>
                 </li>
